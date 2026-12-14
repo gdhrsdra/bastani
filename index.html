@@ -548,7 +548,7 @@ function receiptText(o){
   out.push('پرداخت: '+payLabel(o));
   if(o.pay==='mix'){out.push('نقد: '+toman(o.cashAmt));out.push('کارت: '+toman(o.total-o.cashAmt)+' ('+rial(o.total-o.cashAmt)+')');}
   if(o.note)out.push('توضیح: '+o.note);
-  out.push('','ممنون از انتخاب شما');
+  out.push('','ممنون از انتخاب شما','جهت پشتیبانی تلگرام - @TwentyPixel');
   return out.join('\n');
 }
 var ADDRESS='پارک گذر صدرا، بین خیابان ملاصدرا و خیابان کارمند';
@@ -577,7 +577,7 @@ function receiptHTML(o){
   '<tbody>'+rows+'</tbody><tfoot>'+
   row('جمع اقلام',fmt(o.sub),'tot sp')+(o.disc>0?row('تخفیف','− '+fmt(o.disc),'tot'):'')+
   row('قابل پرداخت (تومان)',fmt(o.total),'tot fin')+row('معادل (ریال)',fmt(Math.round(o.total*10)),'tot')+(o.pay==='mix'?row('نقد',fmt(o.cashAmt),'tot')+row('کارت',fmt(o.total-o.cashAmt),'tot')+row('کارت (ریال)',fmt(Math.round((o.total-o.cashAmt)*10)),'tot'):row('نوع پرداخت',payLabel(o),'tot'))+
-  '</tfoot></table><p class="ft">ممنون از انتخاب شما<small>'+ADDRESS+'</small></p></body></html>';
+  '</tfoot></table><p class="ft">ممنون از انتخاب شما<small>'+ADDRESS+'</small><small>جهت پشتیبانی تلگرام - <span dir="ltr">@TwentyPixel</span></small></p></body></html>';
 }
 var prBusy=false;
 function printReceipt(o){
